@@ -1,0 +1,29 @@
+Full Stack Software Engineer (AI Products)
+
+About the role
+We are hiring a Full Stack Software Engineer to build AI-powered products used by thousands of customers. You will work across the stack, from React interfaces to Node.js APIs and LLM pipelines.
+
+What you'll do
+- Build and ship features end to end using React, Next.js and TypeScript.
+- Design and maintain REST APIs and microservices in Node.js.
+- Integrate LLM capabilities (RAG, prompt engineering, AI agents) into production workflows.
+- Write unit tests and integration tests; participate in code reviews.
+- Deploy services on AWS using Docker and CI/CD pipelines.
+- Collaborate with product and design in an Agile team.
+
+Requirements
+- Bachelor's degree in Computer Science or equivalent experience.
+- 2+ years of professional software engineering experience.
+- Strong proficiency in JavaScript and TypeScript.
+- Hands-on experience with React and Node.js.
+- Experience with SQL databases such as PostgreSQL.
+- Familiarity with Git and code review workflows.
+- Excellent communication and problem-solving skills.
+
+Nice to have
+- Experience with Python and LangChain.
+- Knowledge of Kubernetes.
+- Exposure to application security best practices (OWASP).
+
+Benefits
+Competitive salary, remote-friendly culture, learning budget.

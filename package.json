@@ -1,0 +1,25 @@
+{
+  "name": "fitcheck-cv",
+  "version": "1.0.0",
+  "description": "Credibility-weighted ATS resume score checker (runs fully in the browser)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

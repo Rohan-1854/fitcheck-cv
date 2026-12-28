@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitCheck CV: Free ATS Resume Checker</title>
+  <meta name="description" content="FitCheck CV scores your resume against a job ad and shows what an ATS reads from it. Runs entirely in your browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f5bea'/><path d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><span class="logo" aria-hidden="true">✓</span> FitCheck CV</div>
+      <div class="privacy">🔒 Runs in your browser. Your resume is never uploaded.</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>See your resume the way an ATS does</h1>
+      <p>Upload your resume and paste a job ad. You'll see how well they match, what an ATS reads from your file,
+        and what to fix first.</p>
+    </section>
+
+    <section class="card inputs">
+      <div class="input-col">
+        <label class="label" for="file">1. Your resume</label>
+        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Upload resume (PDF, DOCX or TXT)">
+          <input id="file" type="file" accept=".pdf,.docx,.txt,.md" hidden />
+          <div class="drop-icon" aria-hidden="true">⬆</div>
+          <div><strong>Drop a PDF or DOCX</strong> or click to browse</div>
+          <div class="muted small" id="file-name">TXT also works</div>
+        </div>
+        <details class="paste">
+          <summary>…or paste resume text</summary>
+          <textarea id="resume-text" rows="8" placeholder="Paste your resume text here"></textarea>
+        </details>
+      </div>
+      <div class="input-col">
+        <label class="label" for="jd">2. Job description <span class="muted">(recommended)</span></label>
+        <textarea id="jd" rows="11" placeholder="Paste the full job description. Without it you get a general resume-health score."></textarea>
+        <label class="label small-label" for="title">Job title <span class="muted">(optional, auto-detected)</span></label>
+        <input id="title" type="text" placeholder="e.g. Full Stack Software Engineer" />
+      </div>
+      <div class="actions">
+        <button id="analyze" class="btn primary">Analyze resume</button>
+        <button id="sample" class="btn ghost">Try a sample</button>
+        <span id="status" class="muted small" role="status"></span>
+      </div>
+    </section>
+
+    <section id="results" hidden></section>
+  </main>
+
+  <footer class="wrap footer muted small">
+    Scoring blends a credibility-weighted skill match (Σ r·w·c / Σ w·c<sub>max</sub>) with the parsing, title, requirement and content checks used by common ATS and resume scanners.
+    It is a guide, not a prediction: ATS vendors don't publish their ranking formulas, and in most companies a person makes the decision.
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
