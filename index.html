@@ -5,56 +5,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FitCheck CV: Free ATS Resume Checker</title>
   <meta name="description" content="FitCheck CV scores your resume against a job ad and shows what an ATS reads from it. Runs entirely in your browser." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f5bea'/><path d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <meta name="theme-color" content="#ffc42e" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23221338'/><path d='M9 17l5 5 9-11' stroke='%23ffc42e' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <div class="brand"><span class="logo" aria-hidden="true">✓</span> FitCheck CV</div>
-      <div class="privacy">🔒 Runs in your browser. Your resume is never uploaded.</div>
-    </div>
-  </header>
+  <section id="film" aria-label="How FitCheck CV works">
+    <div class="stage">
+      <div class="day-sky"></div><div class="night-sky"></div><div class="pool"></div>
 
-  <main class="wrap">
-    <section class="intro">
-      <h1>See your resume the way an ATS does</h1>
-      <p>Upload your resume and paste a job ad. You'll see how well they match, what an ATS reads from your file,
-        and what to fix first.</p>
-    </section>
-
-    <section class="card inputs">
-      <div class="input-col">
-        <label class="label" for="file">1. Your resume</label>
-        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Upload resume (PDF, DOCX or TXT)">
-          <input id="file" type="file" accept=".pdf,.docx,.txt,.md" hidden />
-          <div class="drop-icon" aria-hidden="true">⬆</div>
-          <div><strong>Drop a PDF or DOCX</strong> or click to browse</div>
-          <div class="muted small" id="file-name">TXT also works</div>
+      <div class="world" aria-hidden="true">
+        <div class="extra e1"><div class="dim"></div></div>
+        <div class="extra e2"><div class="dim"></div></div>
+        <div class="extra e3"><div class="dim"></div></div>
+        <div class="extra e4"><div class="dim"></div></div>
+        <div class="motes"></div>
+        <div class="cast"></div>
+        <div class="sheet">
+          <div class="sheet-text"></div>
+          <div class="dim main-dim"></div>
+          <div class="beam"><div class="fan"></div></div>
         </div>
-        <details class="paste">
-          <summary>…or paste resume text</summary>
-          <textarea id="resume-text" rows="8" placeholder="Paste your resume text here"></textarea>
-        </details>
+        <div class="form"><p class="form-title">What we found</p></div>
+        <div class="chips3d"></div>
+        <div class="disc"><b>0</b><span>out of 100</span></div>
+        <div class="fixnote"><strong>Fix this next</strong>AWS is only listed. Show where you used it.</div>
       </div>
-      <div class="input-col">
-        <label class="label" for="jd">2. Job description <span class="muted">(recommended)</span></label>
-        <textarea id="jd" rows="11" placeholder="Paste the full job description. Without it you get a general resume-health score."></textarea>
-        <label class="label small-label" for="title">Job title <span class="muted">(optional, auto-detected)</span></label>
-        <input id="title" type="text" placeholder="e.g. Full Stack Software Engineer" />
-      </div>
-      <div class="actions">
-        <button id="analyze" class="btn primary">Analyze resume</button>
-        <button id="sample" class="btn ghost">Try a sample</button>
-        <span id="status" class="muted small" role="status"></span>
-      </div>
-    </section>
 
-    <section id="results" hidden></section>
+      <div class="bar-top"></div><div class="bar-bottom"></div>
+
+      <header class="topbar">
+        <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 17l5 5 9-11"/></svg>FitCheck CV</div>
+        <a class="btn solid" href="#check">Check my resume</a>
+      </header>
+
+      <div class="beats">
+        <div class="beat">
+          <h1>See your resume the way hiring software does</h1>
+          <p>Add your resume and a job ad. Get a match score and the fixes that matter most.</p>
+          <div class="beat-actions"><a class="btn solid big" href="#check">Check my resume</a><span class="cue">or scroll to watch a scan</span></div>
+          <p class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"/></svg>Free, no sign-up. Your resume never leaves your browser.</p>
+        </div>
+        <div class="beat"><h2>It skips the design and reads the text</h2><p>Columns, text boxes and icons can scramble what it sees. We show you the exact text that comes out.</p></div>
+        <div class="beat"><h2>Then it looks for the job's words</h2><p>Every skill in the ad is searched for in your resume, including the wording you used instead.</p></div>
+        <div class="beat"><h2>We give more credit for proof</h2><p>A skill with a result behind it counts in full. A skill that is only listed counts for half.</p></div>
+        <div class="beat"><h2>You get a score and a plan</h2><p>This is a made-up sample resume. Yours takes a few seconds.</p>
+          <div class="beat-actions"><a class="btn solid big" href="#check">Check my resume</a></div></div>
+      </div>
+      <div class="ticks" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    </div>
+  </section>
+
+  <main id="check">
+    <div class="wrap">
+      <h2 class="big-title">Check your resume</h2>
+      <section class="inputs">
+        <div class="input-col">
+          <label class="label" for="file">Your resume</label>
+          <div id="drop" class="drop" tabindex="0" role="button" aria-label="Upload resume (PDF, DOCX or TXT)">
+            <input id="file" type="file" accept=".pdf,.docx,.txt,.md" hidden />
+            <div class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+            <div><strong>Drop a PDF or Word file</strong><br />or click to browse</div>
+            <div class="small" id="file-name">TXT also works</div>
+          </div>
+          <details class="paste">
+            <summary>Or paste resume text</summary>
+            <textarea id="resume-text" rows="8" aria-label="Resume text" placeholder="Paste your resume text here"></textarea>
+          </details>
+        </div>
+        <div class="input-col">
+          <label class="label" for="jd">Job description <span class="muted">(recommended)</span></label>
+          <textarea id="jd" rows="11" placeholder="Paste the full job description. Without it you get a general resume-health score."></textarea>
+          <label class="label" for="title">Job title <span class="muted">(optional, auto-detected)</span></label>
+          <input id="title" type="text" placeholder="e.g. Full Stack Software Engineer" />
+        </div>
+        <div class="actions">
+          <button id="analyze" class="btn primary big">Analyze resume</button>
+          <button id="sample" class="btn ghost big">Try a sample</button>
+          <span id="status" class="small" role="status"></span>
+        </div>
+      </section>
+
+      <section id="results" hidden></section>
+    </div>
   </main>
 
-  <footer class="wrap footer muted small">
-    Scoring blends a credibility-weighted skill match (Σ r·w·c / Σ w·c<sub>max</sub>) with the parsing, title, requirement and content checks used by common ATS and resume scanners.
-    It is a guide, not a prediction: ATS vendors don't publish their ranking formulas, and in most companies a person makes the decision.
+  <footer>
+    <div class="wrap">
+      <p class="foot-line">Your resume stays on your device.</p>
+      <p>Scoring blends a credibility-weighted skill match (Σ r·w·c / Σ w·c<sub>max</sub>) with the parsing, title, requirement and content checks used by common ATS and resume scanners.
+      It is a guide, not a prediction: ATS vendors don't publish their ranking formulas, and in most companies a person makes the decision.</p>
+    </div>
   </footer>
   <script type="module" src="/src/main.js"></script>
 </body>

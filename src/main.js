@@ -1,13 +1,19 @@
+import '@fontsource-variable/funnel-display';
+import '@fontsource-variable/funnel-sans';
 import './styles.css';
 import { scoreResume, MATCH, CRED } from './engine/scorer.js';
 import { extractFile } from './fileParser.js';
 import { SAMPLE_RESUME, SAMPLE_JD } from './samples.js';
+import { startFilm } from './film.js';
+import { playScan } from './scan.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pct = (x) => (x == null ? '—' : `${Math.round(x * 100)}%`);
 
-const state = { file: null, extracted: null, editMeta: null, exclude: new Set(), jdText: '' };
+startFilm();
+
+const state = { file: null, extracted: null, editMeta: null, exclude: new Set(), jdText: '', scanned: '', reading: null };
 
 // ---------- score history: scores only, never resume or job text ----------
 const HISTORY_KEY = 'ats-history';
@@ -25,8 +31,8 @@ drop.addEventListener('click', () => fileInput.click());
 drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
 drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
 drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
-fileInput.addEventListener('change', () => { const f = fileInput.files[0]; if (f) setFile(f).finally(() => { fileInput.value = ''; }); });
+drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) state.reading = setFile(e.dataTransfer.files[0]); });
+fileInput.addEventListener('change', () => { const f = fileInput.files[0]; if (f) state.reading = setFile(f).finally(() => { fileInput.value = ''; }); });
 
 async function setFile(file) {
   state.file = file;
@@ -34,7 +40,7 @@ async function setFile(file) {
   state.editMeta = null;
   $('#status').textContent = '';
   $('#file-name').textContent = 'Reading…';
-  drop.classList.add('has-file');
+  drop.classList.add('has-file', 'reading');
   try {
     state.extracted = await extractFile(file);
     $('#file-name').innerHTML = `<strong>${esc(file.name)}</strong> · ${state.extracted.meta.pages ? `${state.extracted.meta.pages} page(s) · ` : ''}ready`;
@@ -45,6 +51,8 @@ async function setFile(file) {
     console.warn(err);
     $('#file-name').textContent = /^Unsupported file/.test(err.message) ? err.message
       : 'Could not read that file. It may be damaged or password-protected.';
+  } finally {
+    drop.classList.remove('reading');
   }
 }
 
@@ -59,7 +67,10 @@ $('#sample').addEventListener('click', () => {
   analyze();
 });
 
-$('#analyze').addEventListener('click', () => analyze());
+$('#analyze').addEventListener('click', async () => {
+  if (drop.classList.contains('reading')) { $('#status').textContent = 'Reading your file…'; await state.reading; }
+  analyze();
+});
 $('#resume-text').addEventListener('input', () => { if (!$('#resume-text').value.trim()) state.editMeta = null; });
 
 function analyze({ scroll = true } = {}) {
@@ -76,7 +87,33 @@ function analyze({ scroll = true } = {}) {
   const previous = loadHistory().find((h) => h.job === job);
   if (!state.exclude.size) saveHistory({ job, name, score: result.overall, at: Date.now() });
   render(result, previous, { source, name });
-  if (scroll) $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const results = $('#results');
+  results.classList.remove('play');
+  if (!scroll) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { results.scrollIntoView(); return; }
+  const reveal = () => { results.classList.add('play'); countUp($('#results .g-num'), result.overall); };
+  if (state.scanned === name + (pasted ? '' : source.text.length)) {
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    reveal();
+    return;
+  }
+  // First look at this resume: scan it on screen, with the results waiting behind.
+  state.scanned = name + (pasted ? '' : source.text.length);
+  const found = (result.skills?.rows ?? []).filter((x) => x.match !== 'missing').map((x) => x.via || x.name);
+  const done = playScan(result.resume.lines, [...new Set(found)]);
+  setTimeout(() => results.scrollIntoView({ behavior: 'instant', block: 'start' }), 240);
+  done.then(() => { results.scrollIntoView({ behavior: 'instant', block: 'start' }); reveal(); });
+}
+
+function countUp(el, to) {
+  const start = performance.now() + 350;
+  const step = (now) => {
+    if (!el.isConnected) return;
+    const p = Math.min(1, Math.max(0, (now - start) / 1300));
+    el.textContent = Math.round(to * (1 - (1 - p) ** 4));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 // ---------- results ----------
@@ -84,8 +121,8 @@ function gauge(score, tone) {
   const r = 52, c = 2 * Math.PI * r;
   return `<svg class="gauge tone-${tone}" viewBox="0 0 120 120" role="img" aria-label="Score ${score} out of 100">
     <circle cx="60" cy="60" r="${r}" class="g-track"/>
-    <circle cx="60" cy="60" r="${r}" class="g-fill" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - score / 100)}"/>
-    <text x="60" y="58" class="g-num">${score}</text><text x="60" y="78" class="g-sub">/ 100</text></svg>`;
+    <circle cx="60" cy="60" r="${r}" class="g-fill" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - score / 100)}" style="--c:${c}"/>
+    <text x="60" y="74" class="g-num">${score}</text><text x="60" y="91" class="g-sub">/ 100</text></svg>`;
 }
 
 const toneOf = (x) => (x == null ? 'na' : x >= 0.8 ? 'good' : x >= 0.65 ? 'ok' : x >= 0.5 ? 'warn' : 'bad');

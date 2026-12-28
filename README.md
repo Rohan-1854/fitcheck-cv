@@ -89,7 +89,7 @@ If the tests fail, the build stops and the live site stays as it was.
 ```
 src/engine/   pure JS scoring engine (no DOM): text.js, skills.js (taxonomy ~400 skills + families),
               resume.js (sections, roles, dates, bullets, metrics), jd.js, scorer.js, insights.js, pdfLayout.js, docxText.js
-src/          browser UI: main.js, fileParser.js (pdf.js + mammoth), styles.css
+src/          browser UI: main.js, film.js (scroll-driven opening film, CSS 3D), scan.js (scan of the visitor's resume), fileParser.js (pdf.js + mammoth), styles.css
 scripts/      check.mjs CLI
 tests/        node:test suite
 ```
